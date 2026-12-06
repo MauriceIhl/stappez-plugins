@@ -1,0 +1,10 @@
+interface:
+  display_name: "Stappez mockups"
+  short_description: "Build and export device mockups in Stappez"
+  default_prompt: "Use $stappez-mockups to build a device mockup with my screenshot in Stappez and export it."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "stappez"
+      description: "Stappez project, edit, preview and export tools"
+      transport: "stdio"
