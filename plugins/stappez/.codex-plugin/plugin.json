@@ -7,8 +7,15 @@
     "url": "https://stappez.com"
   },
   "homepage": "https://stappez.com",
-  "license": "Proprietary",
-  "keywords": ["mockup", "device", "presentation", "video", "design", "mcp"],
+  "license": "MIT",
+  "keywords": [
+    "mockup",
+    "device",
+    "presentation",
+    "video",
+    "design",
+    "mcp"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Stappez",
@@ -16,7 +23,10 @@
     "longDescription": "Create and edit Stappez projects from Codex: pick device models and finishes, put screenshots or videos on screens, animate the camera and devices, check frames with previews and export images or videos. Every edit appears live in the Stappez window and can be undone there.",
     "developerName": "devsub GmbH",
     "category": "Design",
-    "capabilities": ["Read", "Write"],
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
     "defaultPrompt": [
       "Use Stappez to build a device mockup with my screenshot and export it"
     ],
@@ -27,5 +37,6 @@
     "termsOfServiceURL": "https://stappez.com/terms",
     "websiteURL": "https://stappez.com"
   },
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.codex-mcp.json",
+  "repository": "https://github.com/MauriceIhl/stappez-plugins"
 }

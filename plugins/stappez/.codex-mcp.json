@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "stappez": {
+      "type": "stdio",
+      "command": "/bin/sh",
+      "args": ["./scripts/stappez-mcp.sh"],
+      "cwd": ".",
+      "env_vars": ["STAPPEZ_APP"]
+    }
+  }
+}

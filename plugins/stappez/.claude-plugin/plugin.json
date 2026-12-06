@@ -1,0 +1,24 @@
+{
+  "name": "stappez",
+  "version": "0.1.0",
+  "description": "Build device mockup presentations in the Stappez Mac app: scenes, devices, screen media, camera moves, previews and image or video export.",
+  "author": {
+    "name": "devsub GmbH",
+    "url": "https://stappez.com"
+  },
+  "homepage": "https://stappez.com",
+  "repository": "https://github.com/MauriceIhl/stappez-plugins",
+  "license": "MIT",
+  "keywords": [
+    "mockup",
+    "device",
+    "presentation",
+    "video",
+    "design",
+    "mcp"
+  ],
+  "icon": "./assets/icon-stappez-512.png",
+  "network": {
+    "hosts": []
+  }
+}

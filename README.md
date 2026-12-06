@@ -1,23 +1,59 @@
-# Stappez plugin for Codex
+# Stappez plugins
 
-A Codex plugin marketplace with one plugin, `stappez`: the Stappez MCP server (the `stappez-agent` helper inside Stappez.app) plus the `stappez-mockups` skill.
+Build device mockups in [Stappez](https://stappez.com) from your AI assistant: pick devices and finishes, put screenshots or videos on screens, animate the camera, check previews and export images or videos. Every edit appears live in the Stappez window and can be undone there.
+
+One plugin, packaged for Codex, Claude Code and Gemini CLI. Each starts the MCP helper that ships inside Stappez.app (`Contents/MacOS/stappez-agent --stdio`) and teaches the assistant the Stappez workflow.
+
+## Requirements
+
+- macOS with Stappez installed. The plugin finds `Stappez.app` in `/Applications`, `~/Applications` or anywhere Spotlight sees it; otherwise set `STAPPEZ_APP=/path/to/Stappez.app`.
+- In Stappez: Settings › MCP › **Allow AI clients**, plus the rights you want to grant (export, media). The first connection asks in Stappez.
 
 ## Install
 
-Requires Stappez installed (`/Applications`, `~/Applications`, anywhere Spotlight finds it, or `STAPPEZ_APP=/path/to/Stappez.app`).
+**Codex**
 
 ```sh
-codex plugin marketplace add <this folder or its Git URL>
+codex plugin marketplace add https://github.com/MauriceIhl/stappez-plugins.git
 codex plugin add stappez@stappez
 ```
 
-Then turn on Stappez › Settings › MCP › Allow AI clients and the rights you want to grant (the first connection asks in Stappez anyway).
+**Claude Code**
+
+```text
+/plugin marketplace add MauriceIhl/stappez-plugins
+/plugin install stappez@stappez
+```
+
+**Gemini CLI**
+
+```sh
+gemini extensions install https://github.com/MauriceIhl/stappez-plugins
+```
+
+## What you get
+
+- **MCP tools** `status`, `get`, `catalog`, `edit`, `preview`, `project`, `export`, `media`, `help`.
+- **Skill** `stappez-mockups` (Gemini CLI: `GEMINI.md`): status → project → catalog → media → edit → preview → save and export, with the permission and error rules.
+
+Try: *"Use Stappez to put ~/Desktop/screenshot.png on an iPhone 17 and export a PNG."*
 
 ## Layout
 
-- `.agents/plugins/marketplace.json`: the marketplace (one local plugin).
-- `plugins/stappez/.codex-plugin/plugin.json`: manifest and listing.
-- `plugins/stappez/.mcp.json` and `scripts/stappez-mcp.sh`: finds Stappez.app, checks its code signature and runs `Contents/MacOS/stappez-agent --stdio` from its physical path (the connection rendezvous depends on it).
-- `plugins/stappez/skills/stappez-mockups/`: the workflow skill, kept in line with the MCP `help` texts (`app/src-tauri/src/agent_service/help.rs`).
+| Path | Used by |
+| --- | --- |
+| `.agents/plugins/marketplace.json`, `plugins/stappez/.codex-plugin/plugin.json`, `plugins/stappez/.codex-mcp.json` | Codex |
+| `.claude-plugin/marketplace.json`, `plugins/stappez/.claude-plugin/plugin.json`, `plugins/stappez/.mcp.json` | Claude Code |
+| `gemini-extension.json`, `GEMINI.md` | Gemini CLI |
+| `plugins/stappez/scripts/stappez-mcp.sh` | all: finds Stappez.app, checks its code signature, runs the helper from its physical path |
+| `plugins/stappez/skills/stappez-mockups/` | Codex and Claude Code skill |
 
-Bump `version` in `plugin.json` with every change. Publishing this folder (public Git repository or listing) is a user decision.
+Keep the three version numbers equal and bump them with every change.
+
+## Privacy
+
+The plugin only starts the local helper. It talks to Stappez over a local socket owned by your macOS user; nothing is sent elsewhere by the plugin. See the [Stappez privacy policy](https://stappez.com/privacy).
+
+## License
+
+The plugin files in this repository are MIT licensed. Stappez itself is commercial software.

@@ -1,0 +1,18 @@
+{
+  "name": "stappez",
+  "owner": {
+    "name": "devsub GmbH",
+    "url": "https://stappez.com"
+  },
+  "metadata": {
+    "description": "Stappez plugins: build device mockups in the Stappez Mac app from your AI assistant."
+  },
+  "plugins": [
+    {
+      "name": "stappez",
+      "source": "./plugins/stappez",
+      "description": "Build device mockup presentations in the Stappez Mac app: scenes, devices, screen media, camera moves, previews and image or video export.",
+      "category": "design"
+    }
+  ]
+}

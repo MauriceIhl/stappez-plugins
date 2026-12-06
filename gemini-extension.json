@@ -1,0 +1,12 @@
+{
+  "name": "stappez",
+  "version": "0.1.0",
+  "description": "Build device mockup presentations in the Stappez Mac app: scenes, devices, screen media, camera moves, previews and image or video export.",
+  "mcpServers": {
+    "stappez": {
+      "command": "/bin/sh",
+      "args": ["${extensionPath}${/}plugins${/}stappez${/}scripts${/}stappez-mcp.sh"]
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
