@@ -1,6 +1,6 @@
 {
   "name": "stappez",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build device mockup presentations in the Stappez Mac app: scenes, devices, screen media, camera moves, previews and image or video export.",
   "mcpServers": {
     "stappez": {

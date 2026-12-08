@@ -5,7 +5,14 @@
       "command": "/bin/sh",
       "args": ["./scripts/stappez-mcp.sh"],
       "cwd": ".",
-      "env_vars": ["STAPPEZ_APP"]
+      "env_vars": ["STAPPEZ_APP"],
+      "tools": {
+        "status": { "approval_mode": "approve" },
+        "get": { "approval_mode": "approve" },
+        "catalog": { "approval_mode": "approve" },
+        "preview": { "approval_mode": "approve" },
+        "help": { "approval_mode": "approve" }
+      }
     }
   }
 }
