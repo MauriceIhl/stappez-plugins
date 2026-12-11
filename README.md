@@ -34,7 +34,7 @@ gemini extensions install https://github.com/MauriceIhl/stappez-plugins
 ## What you get
 
 - **MCP tools** `status`, `get`, `catalog`, `edit`, `preview`, `project`, `export`, `media`, `help`.
-- **Skill** `stappez-mockups` (Gemini CLI: `GEMINI.md`): status → project → catalog → media → edit → preview → save and export, with the permission and error rules.
+- **Skill** `stappez-mockups` (Gemini CLI: `GEMINI.md`): build a project in one call, put media on screens, light the scene, recreate a reference shot and export, with the permission and error rules.
 
 Try: *"Use Stappez to put ~/Desktop/screenshot.png on an iPhone 17 and export a PNG."*
 

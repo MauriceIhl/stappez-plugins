@@ -1,27 +1,42 @@
 ---
 name: stappez-mockups
-description: Build and export device mockup presentations in the Stappez Mac app through its MCP tools (status, project, get, catalog, media, edit, preview, export, help). Use when the user asks for a device mockup, an app or website screenshot on an iPhone, MacBook, iPad, watch or display, a product shot, or a short animated device video made with Stappez.
+description: Build and export device mockup presentations in the Stappez Mac app through its MCP tools (status, project, get, catalog, media, edit, preview, export, help). Use when the user asks for a device mockup, an app or website screenshot on an iPhone, MacBook or display, a product shot, a short animated device video, or to recreate a reference shot or video in Stappez.
 ---
 
 # Build mockups with Stappez
 
-Stappez is a Mac app. Every edit appears live in its window and the user can undo or fine-tune it there. The Stappez app must be installed; the tools start it when needed.
+Stappez is a Mac app. Every edit appears live in its window and the user can undo or fine-tune it there. The tools start the app when needed. Spend few calls: build and check in the same call.
 
 ## Workflow
 
-1. Call `status` alone first. It reports the connection, the permissions the user granted, the export folder and the open project. If a needed permission is missing, tell the user which switch to turn on in Stappez › Settings › MCP; do not retry.
-2. Start or open a project: `project {action:"new", name}` or `project {action:"open", name}`. Then `get` for the compact summary with scene and device ids. Never invent ids.
-3. Call `catalog` (filter with `kind` and `query`) for device models, finishes, scene kinds, aspect ratios, backgrounds, presets and camera moves before choosing any of them.
-4. Put the user's screenshot or video on a screen with `media {path}`. The path must be absolute. A file outside the folders the user allowed asks the user once in Stappez.
-5. Before your first `edit`, read `help {topic:"ops"}` (and `help {topic:"op:<kind>"}` for a specific op). Send related changes as one `edit {ops:[...]}`: every call is one undo step and runs all-or-nothing.
-6. Check the result with `preview {times:[...]}` (1–6 times in seconds). Look at the contact sheet and fix what is off before exporting.
-7. Save with `project {action:"save"}`, then `export {kind:"image", name:"shot.png", time}` or `export {kind:"video", name:"film.mp4", range:[start, end]}` (at most 10 s). Files go to the export folder the user chose in Stappez.
+1. `status` alone first: connection, permissions, export folder, open project. A missing permission: tell the user which switch to turn on in Stappez › Settings › MCP; do not retry.
+2. Build in one call: `project {action:"new", name, ops:[...], preview:[start, middle, end]}` creates the project, applies the ops as one undo step and returns the summary and a contact sheet. To change an existing project: `project {action:"open", name}`, then `get`. Never invent ids; use the ids `get` and the receipts return.
+3. Look up only what you need: `catalog {kind:"models"}` (or `scenes`, `backgrounds`, `presets`, `cameraViews`), and `help {topic:"ops:camera"}` (a group, or kinds such as `ops:cameraView,cameraMove`) for op fields with examples. `help {topic:"ops"}` is the index of every op.
+4. Screen content: ask the user for the screenshot or video and attach it with `media {path}` (absolute path). Without one, keep the default artwork.
+5. Iterate with `edit {ops:[...], preview:[times]}`: one undo step and the contact sheet in the same reply. The receipt lists each changed field with its new value; `get` is rarely needed.
+6. `export {kind:"video", name:"film.mp4", range:[start, end]}` or `export {kind:"image", name:"shot.png", time}`. A My Projects project saves itself (`saved:"auto"`); export never needs a save. Files go to the export folder the user chose.
+
+## Recreate a reference shot
+
+Read `help {topic:"match"}` once. Then:
+
+- Scene and device: `setScene` (`PlinthV1` enters in a three-quarter view from the left; `plinthMaterials {cube, wall}` picks its surfaces), `deviceModel`. A model swap reframes the Plinth's untouched entry view.
+- Light: see below; match the side, hardness and colour of the shadows first.
+- Camera angle: `cameraView {azimuth, elevation, distance | fit:true, fov}` in the same terms `get` reports (0 front, negative left; elevation positive from above). With `at` it keys the view at that time.
+- Movement: two `cameraView {..., at}` keys, or `cameraMove {moves:[{type:"orbit", amount}, {type:"pushIn", amount}], start, duration, easing}`; `turntable` turns the device.
+- Compare the contact sheet with the reference; change at most 3 values per `edit`. Stop when device, angle, light side and colour and the motion match, or after 3 calls without a visible gain. Then export.
+
+## Light a scene
+
+- Start from a preset: `lightPreset {name}` with `Default`, `Studio Soft` (large softboxes, soft shadows), `Dramatic Key` (one hard side light), `Dark Rim` (lit from behind) or `Top`. The user's own presets work by name too.
+- Then change single lights: `light {index, ...}` or `light {add:true, ...}` / `light {index, remove:true}`. Fields: `type` `Spot` or `Softbox`, `azimuth` (0 front, 90 right, 180 behind, 270 left), `elevation`, `distance`, `intensity` (about 1 is a normal key light), `color`, `cone` (Spot), `size` (a larger source gives softer shadows), `castShadow`.
+- `lightRig {lights, environmentLevel, environmentRotation}` sets everything at once. A scene holds 1 to 4 lights; at most 2 cast shadows.
+- `environment {intensity, lightRotation, lightColor, exposure, shadow:{opacity, softness}}` is the master over all lights. `lightPreset {name:"Default"}` brings the scene's original light back.
 
 ## Rules
 
-- Call Stappez tools one at a time: wait for each result before making the next Stappez call (do not batch parallel calls to Stappez).
-- Long saves, imports and exports return `{status:"running", operationId}`: call the same tool with only `operationId` to keep waiting.
-- `liveEdit` means the user is working in the Stappez window right now: wait a moment and try again; never fight their edits.
-- Errors are `{code, message, hint}`; follow the hint. `staleRevision` means the project changed: call `get` again before editing.
-- Some settings are GUI-only (`help {topic:"limits"}`); tell the user what to do in the window instead of guessing an op.
-- Report what you built, the preview you checked and the exported file names.
+- One Stappez call at a time; wait for each result.
+- Long imports and exports return `{status:"running", operationId}`: call the same tool with only `operationId` to keep waiting.
+- Errors are `{code, message, hint}`; follow the hint. `internalError` is a fault inside Stappez: do not retry the same call; tell the user. `liveEdit`: the user is working in the window; wait and try again. `staleRevision`: call `get` before editing again.
+- Light, shadow, grade, effects and focus are not keyable by agents; GUI-only settings: `help {topic:"limits"}`. Tell the user what to do in the window instead of guessing an op.
+- Report what you built, the frames you checked and the exported file names.
