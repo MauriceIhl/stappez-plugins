@@ -15,7 +15,7 @@ Stappez is a Mac app. Every edit appears live in its window and the user can und
 
 Read `help {topic:"match"}` once. Then:
 
-- Scene and device: `setScene` (`PlinthV1` enters in a three-quarter view from the left; `plinthMaterials {cube, wall}` picks its surfaces), `deviceModel`. A model swap reframes the Plinth's untouched entry view.
+- Scene and device: `setScene` (`PlinthV1` enters in a three-quarter view from the left; `plinthMaterials {cube: "Concrete"|"Marble"|"Chrome", wall: "Fluted"|"Acoustic"|"Concrete"}` picks its surfaces), `deviceModel`. A model swap reframes the Plinth's untouched entry view.
 - Light: see below; match the side, hardness and colour of the shadows first.
 - Camera angle: `cameraView {azimuth, elevation, distance | fit:true, fov}` in the same terms `get` reports (0 front, negative left; elevation positive from above). With `at` it keys the view at that time.
 - Movement: two `cameraView {..., at}` keys, or `cameraMove {moves:[{type:"orbit", amount}, {type:"pushIn", amount}], start, duration, easing}`; `turntable` turns the device.
@@ -23,10 +23,10 @@ Read `help {topic:"match"}` once. Then:
 
 ## Light a scene
 
-- Start from a preset: `lightPreset {name}` with `Default`, `Studio Soft` (large softboxes, soft shadows), `Dramatic Key` (one hard side light), `Dark Rim` (lit from behind) or `Top`. The user's own presets work by name too.
-- Then change single lights: `light {index, ...}` or `light {add:true, ...}` / `light {index, remove:true}`. Fields: `type` `Spot` or `Softbox`, `azimuth` (0 front, 90 right, 180 behind, 270 left), `elevation`, `distance`, `intensity` (about 1 is a normal key light), `color`, `cone` (Spot), `size` (a larger source gives softer shadows), `castShadow`.
-- `lightRig {lights, environmentLevel, environmentRotation}` sets everything at once. A scene holds 1 to 4 lights; at most 2 cast shadows.
-- `environment {intensity, lightRotation, lightColor, exposure, shadow:{opacity, softness}}` is the master over all lights. `lightPreset {name:"Default"}` brings the scene's original light back.
+- Start from a preset: `lightPreset {name}` with `Default`, `Studio Soft` (large soft lights, soft shadows), `Dramatic Key` (one hard side light), `Dark Rim` (lit from behind) or `Top`. The user's own presets work by name too.
+- Then change single lights: `light {index, ...}`, `light {add:true, ...}` or `light {index, remove:true}`. Fields: `azimuth` (0 front, 90 right, 180 behind, 270 left), `elevation`, `distance`, `intensity` (1 is a normal key light; the Plinth's own is 4), `color`, `cone` (5 to 150 degrees; 150 is no cone), `softness` (0 hard to 100 a large soft light with soft shadows), `castShadow`, `target`.
+- `lightRig {lights, fill, environmentRotation}` sets everything at once; `fill` is the room's light (0 is only the lights). A scene holds 1 to 5 lights; at most 2 cast shadows.
+- `environment {intensity, lightRotation, exposure, shadow:{opacity, softness}}` is the master over all lights. `lightPreset {name:"Default"}` brings the scene's original light back.
 
 ## Rules
 
